@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Repeat-It Test — Ali Husnain</title>
+    <meta name="description" content="Paste your slide headlines. See which ones an investor could actually repeat after the meeting." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Repeat-It Test — Can an investor repeat your deck tomorrow?" />
+    <meta property="og:description" content="Paste your slide headlines. See which ones an investor could actually repeat after the meeting — scored out of 100." />
+    <meta property="og:image" content="/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Repeat-It Test — Can an investor repeat your deck tomorrow?" />
+    <meta name="twitter:description" content="Paste your slide headlines. See which ones an investor could actually repeat after the meeting — scored out of 100." />
+    <meta name="twitter:image" content="/og-preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --teal-deep: #0a201e;
+        --teal: #244041;
+        --teal-light: #2d494c;
+        --lime: #c9ea6b;
+        --lime-dark: #a8cc4a;
+        --white: #ffffff;
+        --muted: rgba(255, 255, 255, 0.72);
+        --faint: rgba(255, 255, 255, 0.52);
+        --line: rgba(255, 255, 255, 0.14);
+        --panel: rgba(255, 255, 255, 0.045);
+        --panel-strong: rgba(255, 255, 255, 0.07);
+        --flag: #ff9b8a;
+        --tighten: #ffd479;
+        --radius: 20px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: var(--teal-deep); }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, sans-serif;
+        color: var(--white);
+        background:
+          radial-gradient(900px 520px at 88% -8%, rgba(201, 234, 107, 0.13), transparent 62%),
+          radial-gradient(700px 500px at -12% 38%, rgba(45, 73, 76, 0.55), transparent 65%),
+          linear-gradient(158deg, var(--teal-deep) 0%, #12302d 42%, var(--teal) 78%, var(--teal-light) 100%);
+        min-height: 100vh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      button { font-family: inherit; min-height: 44px; cursor: pointer; }
+      button:focus-visible, textarea:focus-visible, a:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 48px) clamp(56px, 9vw, 96px);
+      }
+
+      /* ---------- Hero ---------- */
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin-bottom: clamp(40px, 8vw, 72px);
+      }
+      .byline .dot {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: var(--lime);
+        flex: none;
+      }
+      .byline strong { color: var(--white); font-weight: 600; }
+      h1 {
+        font-size: clamp(2.35rem, 7.2vw, 4.3rem);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 22px;
+        max-width: 15ch;
+      }
+      h1 .repeat {
+        color: var(--lime);
+        position: relative;
+        white-space: nowrap;
+      }
+      h1 .repeat svg {
+        position: absolute;
+        left: 0; right: 0;
+        bottom: -0.14em;
+        width: 100%;
+        height: 0.22em;
+        overflow: visible;
+      }
+      .lede {
+        font-size: clamp(1rem, 2.6vw, 1.16rem);
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 56ch;
+        margin: 0 0 14px;
+      }
+      .lede strong { color: var(--white); font-weight: 600; }
+      .handnote {
+        font-family: "Caveat", cursive;
+        font-size: 1.45rem;
+        color: var(--lime);
+        transform: rotate(-2deg);
+        display: inline-block;
+        margin: 6px 0 0 2px;
+      }
+
+      /* ---------- Tool ---------- */
+      .tool {
+        margin-top: clamp(36px, 7vw, 56px);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(20px, 4.5vw, 34px);
+        backdrop-filter: blur(6px);
+      }
+      .tool-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .tool-head label {
+        font-size: 1.06rem;
+        font-weight: 600;
+      }
+      .count {
+        font-size: 0.85rem;
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .count.over { color: var(--tighten); }
+      .tool-sub {
+        color: var(--muted);
+        font-size: 0.93rem;
+        line-height: 1.6;
+        margin: 0 0 18px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 212px;
+        resize: vertical;
+        background: rgba(6, 24, 22, 0.55);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--white);
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.75;
+        padding: 16px 18px;
+        caret-color: var(--lime);
+      }
+      textarea::placeholder { color: rgba(255, 255, 255, 0.38); }
+      textarea:focus { border-color: rgba(201, 234, 107, 0.55); outline: none; box-shadow: 0 0 0 3px rgba(201, 234, 107, 0.18); }
+      .tool-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .btn-run {
+        background: var(--lime);
+        color: #122b12;
+        border: none;
+        border-radius: 999px;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 13px 30px;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .btn-run:hover { background: #d8f48a; }
+      .btn-run:active { transform: scale(0.98); }
+      .examples {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      .examples span { font-size: 0.86rem; color: var(--faint); }
+      .btn-example {
+        background: transparent;
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 10px 18px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .btn-example:hover { border-color: var(--lime); background: rgba(201, 234, 107, 0.08); }
+      .btn-clear {
+        background: none;
+        border: none;
+        color: var(--faint);
+        font-size: 0.88rem;
+        padding: 10px 6px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .btn-clear:hover { color: var(--white); }
+      .form-msg {
+        display: none;
+        margin-top: 14px;
+        font-size: 0.92rem;
+        color: var(--tighten);
+        line-height: 1.55;
+      }
+      .form-msg.show { display: block; }
+
+      /* ---------- Results ---------- */
+      .results { display: none; margin-top: clamp(36px, 7vw, 56px); }
+      .results.show { display: block; }
+      .score-row {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 5vw, 40px);
+        flex-wrap: wrap;
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ring-wrap { position: relative; width: 148px; height: 148px; flex: none; }
+      .ring-wrap svg { width: 148px; height: 148px; transform: rotate(-90deg); }
+      .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 10; }
+      .ring-fg {
+        fill: none;
+        stroke: var(--lime);
+        stroke-width: 10;
+        stroke-linecap: round;
+        stroke-dasharray: 402;
+        stroke-dashoffset: 402;
+        transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+      }
+      .ring-num {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+      }
+      .ring-num .num { font-size: 2.7rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+      .ring-num .of { font-size: 0.8rem; color: var(--faint); margin-top: 4px; }
+      .verdict { flex: 1 1 280px; min-width: 0; }
+      .verdict h2 {
+        font-size: clamp(1.45rem, 4.4vw, 2rem);
+        line-height: 1.25;
+        margin: 0 0 10px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .verdict p { color: var(--muted); line-height: 1.65; margin: 0; font-size: 0.98rem; }
+      .verdict p strong { color: var(--white); font-weight: 600; }
+
+      .breakdown { list-style: none; margin: 8px 0 0; padding: 0; }
+      .row {
+        display: grid;
+        grid-template-columns: 34px 1fr auto;
+        gap: 6px 14px;
+        padding: 20px 4px;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .row .idx {
+        width: 28px; height: 28px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: var(--muted);
+        font-size: 0.82rem;
+        display: flex; align-items: center; justify-content: center;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .row .headline { font-size: 1.02rem; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+      .row .fix { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-top: 5px; }
+      .row .fix::before { content: "→ "; color: var(--lime); font-weight: 600; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+      .chip {
+        font-size: 0.76rem;
+        font-weight: 500;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .chip.good { color: var(--lime); border-color: rgba(201, 234, 107, 0.45); }
+      .chip.bad { color: var(--flag); border-color: rgba(255, 155, 138, 0.45); }
+      .chip.warn { color: var(--tighten); border-color: rgba(255, 212, 121, 0.45); }
+      .status {
+        display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+        padding-top: 2px;
+      }
+      .pill {
+        font-size: 0.78rem; font-weight: 600;
+        padding: 5px 13px; border-radius: 999px; white-space: nowrap;
+      }
+      .pill.pass { background: rgba(201, 234, 107, 0.16); color: var(--lime); }
+      .pill.tighten { background: rgba(255, 212, 121, 0.14); color: var(--tighten); }
+      .pill.flag { background: rgba(255, 155, 138, 0.14); color: var(--flag); }
+      .row-score { font-size: 0.8rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+      .copy-row {
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .btn-copy {
+        background: transparent;
+        color: var(--lime);
+        border: 1.5px solid var(--lime);
+        border-radius: 999px;
+        font-size: 0.97rem;
+        font-weight: 600;
+        padding: 12px 26px;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .btn-copy:hover { background: rgba(201, 234, 107, 0.12); }
+      .btn-dm {
+        display: inline-flex; align-items: center; min-height: 44px;
+        background: var(--lime); color: #122b12; text-decoration: none;
+        border: 1.5px solid var(--lime); border-radius: 999px;
+        font-size: 0.97rem; font-weight: 600; padding: 12px 26px;
+      }
+      .btn-dm:hover { background: var(--lime-dark); border-color: var(--lime-dark); }
+      .closing .btn-dm { margin-top: 24px; }
+      .btn-copy.copied { background: var(--lime); color: #122b12; }
+      .copy-note { font-size: 0.88rem; color: var(--faint); }
+      .copy-fallback {
+        display: none;
+        width: 100%;
+        margin-top: 16px;
+        min-height: 110px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .copy-fallback.show { display: block; }
+
+      /* ---------- Rules ---------- */
+      .rules { margin-top: clamp(56px, 10vw, 88px); }
+      .rules h2 {
+        font-size: clamp(1.5rem, 4.6vw, 2.1rem);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin: 0 0 8px;
+      }
+      .rules .rules-sub { color: var(--muted); margin: 0 0 26px; line-height: 1.65; max-width: 54ch; }
+      .rule {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 18px;
+        padding: 24px 4px;
+        border-top: 1px solid var(--line);
+        align-items: baseline;
+      }
+      .rule:last-of-type { border-bottom: 1px solid var(--line); }
+      .rule .n {
+        font-size: 1.6rem; font-weight: 700; color: var(--lime);
+        font-variant-numeric: tabular-nums;
+      }
+      .rule h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 600; line-height: 1.4; }
+      .rule p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 0.95rem; max-width: 58ch; }
+
+      .honest {
+        margin-top: 34px;
+        font-size: 0.9rem;
+        color: var(--faint);
+        line-height: 1.65;
+        max-width: 58ch;
+      }
+      .honest em { color: var(--muted); }
+
+      /* ---------- Closing ---------- */
+      .closing {
+        margin-top: clamp(52px, 9vw, 80px);
+        background: linear-gradient(140deg, rgba(201, 234, 107, 0.14), rgba(201, 234, 107, 0.04));
+        border: 1px solid rgba(201, 234, 107, 0.4);
+        border-radius: var(--radius);
+        padding: clamp(28px, 6vw, 46px);
+        text-align: center;
+      }
+      .closing p {
+        font-size: clamp(1.35rem, 4.6vw, 2rem);
+        font-weight: 600;
+        line-height: 1.35;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      .closing .who {
+        margin-top: 18px;
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .closing .who strong { color: var(--white); font-weight: 600; }
+
+      @media (max-width: 560px) {
+        .examples { margin-left: 0; width: 100%; }
+        .btn-run { width: 100%; padding: 15px 30px; }
+        .row { grid-template-columns: 30px 1fr; }
+        .status { grid-column: 2; flex-direction: row; align-items: center; }
+        .rule { grid-template-columns: 44px 1fr; gap: 12px; }
+        .score-row { justify-content: center; text-align: center; }
+        .verdict { flex-basis: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .ring-fg { transition: none; }
+        .btn-run:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="byline"><span class="dot" aria-hidden="true"></span><span><strong>Ali Husnain</strong> · Strategic Presentation &amp; Pitch Deck Designer</span></p>
+
+      <h1>If they can&rsquo;t <span class="repeat">repeat it<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 50 3, 110 12, 197 5" fill="none" stroke="#c9ea6b" stroke-width="5" stroke-linecap="round" opacity="0.85"/></svg></span>, they can&rsquo;t fund it.</h1>
+      <p class="lede">Your deck gets retold in rooms you&rsquo;re not in — by the investor, to their partners, from memory. <strong>This test checks whether your slide headlines survive that retelling.</strong> Paste them below, one per line, and see which ones a stranger could repeat after one hearing.</p>
+      <span class="handnote">say it back to me &rarr;</span>
+
+      <section class="tool" aria-label="Repeat-It Test tool">
+        <div class="tool-head">
+          <label for="headlines">Your slide headlines</label>
+          <span class="count" id="count">0 / 12 headlines</span>
+        </div>
+        <p class="tool-sub">One headline per line, up to 12 — exactly as they appear on your slides. Nothing is saved or sent anywhere; the test runs in your browser.</p>
+        <textarea id="headlines" rows="8" spellcheck="false" placeholder="Farmers lose 30% of the harvest before it reaches market&#10;Our sensor cuts irrigation water by 40% in one season&#10;12,000 farms already pay us monthly"></textarea>
+        <div class="tool-actions">
+          <button type="button" class="btn-run" id="run">Run the test</button>
+          <div class="examples">
+            <span>No deck handy?</span>
+            <button type="button" class="btn-example" id="ex-weak">Weak deck</button>
+            <button type="button" class="btn-example" id="ex-strong">Strong deck</button>
+            <button type="button" class="btn-clear" id="clear">Clear</button>
+          </div>
+        </div>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+      </section>
+
+      <section class="results" id="results" aria-live="polite" aria-label="Your results">
+        <div class="score-row">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 148 148">
+              <circle class="ring-bg" cx="74" cy="74" r="64"></circle>
+              <circle class="ring-fg" id="ring" cx="74" cy="74" r="64"></circle>
+            </svg>
+            <div class="ring-num"><span class="num" id="score-num">0</span><span class="of">out of 100</span></div>
+          </div>
+          <div class="verdict">
+            <h2 id="verdict-title"></h2>
+            <p id="verdict-body"></p>
+          </div>
+        </div>
+
+        <ol class="breakdown" id="breakdown"></ol>
+
+        <div class="copy-row">
+          <button type="button" class="btn-copy" id="copy">1. Copy my result</button>
+          <a class="btn-dm" href="https://www.linkedin.com/in/ali-hasnain-pitch-deck-designer" target="_blank" rel="noopener">2. Send it to Ali on LinkedIn &rarr;</a>
+          <span class="copy-note" id="copy-note">Copy the summary, then paste it into Ali&rsquo;s LinkedIn DM.</span>
+          <textarea class="copy-fallback" id="copy-fallback" readonly aria-label="Your result summary — copy it manually"></textarea>
+        </div>
+      </section>
+
+      <section class="rules" aria-label="Three rules">
+        <h2>Three rules behind the test</h2>
+        <p class="rules-sub">The scoring is simple on purpose. It checks the same three things I check first when a founder shares a deck with me.</p>
+        <div class="rule">
+          <span class="n">01</span>
+          <div>
+            <h3>One job per slide, nameable in 3 words</h3>
+            <p>If you can&rsquo;t name a slide&rsquo;s job in three words — &ldquo;prove the pain,&rdquo; &ldquo;show the money&rdquo; — the slide is doing two jobs and landing neither. Split it or cut it.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="n">02</span>
+          <div>
+            <h3>If they can&rsquo;t repeat it, they can&rsquo;t fund it</h3>
+            <p>A headline should be a claim, not a topic. &ldquo;Traction&rdquo; is a label. &ldquo;12,000 farms already pay us monthly&rdquo; is a sentence an investor can repeat to a partner — and repetition is how deals move.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="n">03</span>
+          <div>
+            <h3>Never end on Thank You — end on the next step</h3>
+            <p>&ldquo;Thank You&rdquo; asks for nothing, so nothing happens. Close on the exact next step you want: the meeting, the decision, the date. Gratitude is polite; a next step is fundable.</p>
+          </div>
+        </div>
+        <p class="honest">One honest note: <em>this tool flags weak headlines. It does not write your story — storytelling is human work.</em> A high score means your headlines can be repeated. Whether they deserve to be is the harder, human question.</p>
+      </section>
+
+      <section class="closing" aria-label="Next step">
+        <p>Want me to audit your deck for free? Share your deck in the DM.</p>
+        <a class="btn-dm" href="https://www.linkedin.com/in/ali-hasnain-pitch-deck-designer" target="_blank" rel="noopener">Message Ali on LinkedIn &rarr;</a>
+        <p class="who"><strong>Ali Husnain</strong> · Strategic Presentation &amp; Pitch Deck Designer</p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var MAX_LINES = 12;
+        var MAX_WORDS = 14;
+
+        var WEAK = [
+          "Problem",
+          "Our Solution",
+          "Market Opportunity",
+          "Business Model",
+          "Traction",
+          "Team",
+          "Thank You"
+        ];
+        var STRONG = [
+          "Farmers lose 30% of the harvest before it reaches market",
+          "Our sensor cuts irrigation water by 40% in one season",
+          "50 million small farms still irrigate by guesswork",
+          "12,000 farms already pay us monthly",
+          "Each farm saves $180 a season after paying us",
+          "We are raising $2M to reach 50,000 farms",
+          "Book a 20-minute call this week to see the farm data"
+        ];
+
+        var TOPIC_LABELS = {
+          "problem": 1, "the problem": 1, "solution": 1, "our solution": 1, "the solution": 1,
+          "market": 1, "market opportunity": 1, "market size": 1, "the market": 1, "opportunity": 1,
+          "business model": 1, "traction": 1, "team": 1, "our team": 1, "the team": 1,
+          "thank you": 1, "thanks": 1, "thankyou": 1, "introduction": 1, "intro": 1,
+          "overview": 1, "company overview": 1, "agenda": 1, "product": 1, "our product": 1,
+          "the product": 1, "competition": 1, "competitors": 1, "competitive landscape": 1,
+          "financials": 1, "financial projections": 1, "roadmap": 1, "product roadmap": 1,
+          "vision": 1, "mission": 1, "our vision": 1, "our mission": 1, "the ask": 1, "ask": 1,
+          "fundraising": 1, "go to market": 1, "go-to-market": 1, "gtm": 1, "customers": 1,
+          "revenue": 1, "growth": 1, "why now": 1, "about us": 1, "about": 1,
+          "executive summary": 1, "value proposition": 1, "technology": 1, "pricing": 1,
+          "partnerships": 1, "milestones": 1, "next steps": 1, "q&a": 1, "questions": 1,
+          "the opportunity": 1, "our story": 1, "how it works": 1, "features": 1,
+          "benefits": 1, "summary": 1, "conclusion": 1, "appendix": 1, "contact": 1,
+          "contact us": 1, "the solution ": 1
+        };
+
+        var GENERIC_WORDS = {
+          problem:1, solution:1, solutions:1, market:1, opportunity:1, business:1, model:1,
+          traction:1, team:1, thank:1, you:1, thanks:1, introduction:1, intro:1, overview:1,
+          agenda:1, product:1, competition:1, competitors:1, financials:1, roadmap:1,
+          vision:1, mission:1, ask:1, customers:1, revenue:1, growth:1, technology:1,
+          pricing:1, our:1, the:1, a:1, an:1, us:1, we:1, company:1, summary:1, features:1,
+          benefits:1, story:1, how:1, it:1, works:1, why:1, now:1, next:1, steps:1,
+          contact:1, partnerships:1, milestones:1, questions:1, size:1, landscape:1
+        };
+
+        var TOPIC_FIXES = {
+          problem: "Name who hurts, how much, and how often — \u201CFarmers lose 30% of the harvest\u201D beats \u201CProblem.\u201D",
+          solution: "Say what it does and the result it creates, in one breath.",
+          market: "Size the buyers you can actually reach first — a real number, not a category.",
+          model: "Say who pays, how much, and how often.",
+          traction: "Give the number that proves people already want this.",
+          team: "Say why this team wins this specific fight.",
+          introduction: "Skip the label — open with the claim that makes them lean in.",
+          overview: "Skip the label — open with the claim that makes them lean in.",
+          agenda: "Investors don't fund agendas. Open with the problem instead.",
+          product: "Say what it does for the customer, not what it is.",
+          competition: "Name who you replace and why customers switch.",
+          financials: "Lead with the one number that matters, not the spreadsheet's title.",
+          roadmap: "Say what ships next and what it unlocks.",
+          vision: "Paint the world after you win — in one concrete sentence.",
+          mission: "Say whose life changes, and by how much.",
+          ask: "State the amount and what it buys: \u201CRaising $2M to reach 50,000 farms.\u201D"
+        };
+
+        var VERBS = {};
+        ("lose loses lost cut cuts save saves pay pays paid raise raising reach reaches book books " +
+         "grow grows grew reduce reduces increase increases double doubles triple triples help helps " +
+         "turn turns make makes sell sells buy buys use uses waste wastes spend spends earn earns " +
+         "win wins replace replaces remove removes prevent prevents detect detects predict predicts " +
+         "automate automates deliver delivers ship ships serve serves need needs want wants fail fails " +
+         "cost costs take takes give gives get gets bring brings build builds launch launches open opens " +
+         "close closes join joins start starts stop stops move moves switch switches choose chooses " +
+         "trust trusts love loves struggle struggles wait waits work works run runs check checks " +
+         "find finds keep keeps hold holds drive drives power powers enable enables allow allows " +
+         "let lets put puts set sets send sends show shows prove proves beat beats pass passes " +
+         "hire hires train trains treat treats heal heals feed feeds teach teaches learn learns " +
+         "track tracks monitor monitors measure measures capture captures convert converts retain retains " +
+         "churn churns sign signs subscribe subscribes download downloads order orders book booked " +
+         "irrigate irrigates guess guesswork die dies survive survives break breaks leak leaks " +
+         "burn burns bleed bleeds miss misses lack lacks demand demands charge charges price prices " +
+         "scale scales expand expands enter enters disrupt disrupts transform transforms change changes")
+        .split(" ").forEach(function (w) { VERBS[w] = 1; });
+
+        var BUZZWORDS = [
+          "innovative", "revolutionary", "disruptive", "world-class", "world class",
+          "cutting-edge", "cutting edge", "best-in-class", "best in class", "game-changing",
+          "game changing", "next-generation", "next generation", "seamless", "synergy",
+          "holistic", "leverage", "paradigm", "state-of-the-art", "leading provider",
+          "one-stop", "end-to-end solution", "robust solution", "powerful platform"
+        ];
+
+        var NUMBER_WORDS = {
+          one:1, two:1, three:1, four:1, five:1, six:1, seven:1, eight:1, nine:1, ten:1,
+          eleven:1, twelve:1, twenty:1, thirty:1, forty:1, fifty:1, sixty:1, seventy:1,
+          eighty:1, ninety:1, hundred:1, thousand:1, million:1, billion:1, half:1, double:1, triple:1
+        };
+
+        var textarea = document.getElementById("headlines");
+        var countEl = document.getElementById("count");
+        var msgEl = document.getElementById("form-msg");
+        var resultsEl = document.getElementById("results");
+        var breakdownEl = document.getElementById("breakdown");
+        var scoreNumEl = document.getElementById("score-num");
+        var ringEl = document.getElementById("ring");
+        var verdictTitleEl = document.getElementById("verdict-title");
+        var verdictBodyEl = document.getElementById("verdict-body");
+        var copyBtn = document.getElementById("copy");
+        var copyNote = document.getElementById("copy-note");
+        var copyFallback = document.getElementById("copy-fallback");
+
+        var lastSummary = "";
+        var copyTimer = null;
+
+        function parseLines() {
+          return textarea.value
+            .split(/\r?\n/)
+            .map(function (line) {
+              return line.replace(/^\s*(?:[-*\u2022]|\d+\s*[.)\]:])\s*/, "").trim();
+            })
+            .filter(function (line) { return line.length > 0; });
+        }
+
+        function updateCount() {
+          var n = parseLines().length;
+          countEl.textContent = n + " / " + MAX_LINES + " headlines";
+          countEl.classList.toggle("over", n > MAX_LINES);
+        }
+
+        function wordsOf(text) {
+          return text.toLowerCase().replace(/[^a-z0-9$%.,' -]/g, " ").split(/\s+/).filter(Boolean);
+        }
+
+        function isThankYou(normalised) {
+          return normalised === "thank you" || normalised === "thanks" ||
+                 normalised === "thankyou" || normalised.indexOf("thank you") === 0;
+        }
+
+        function analyse(headline, index, total) {
+          var normalised = headline.toLowerCase().replace(/[.!?:;]+$/g, "").replace(/\s+/g, " ").trim();
+          var words = wordsOf(headline);
+          var wordCount = words.length;
+          var isLast = index === total - 1;
+
+          var hasDigit = /\d/.test(headline) || /[$€£%]/.test(headline);
+          var hasNumberWord = words.some(function (w) { return NUMBER_WORDS[w]; });
+          var hasNumber = hasDigit || hasNumberWord;
+          var hasVerb = words.some(function (w) {
+            return VERBS[w] || (w.length > 4 && /(ed|ing)$/.test(w) && !GENERIC_WORDS[w]);
+          });
+          var buzz = BUZZWORDS.filter(function (b) { return normalised.indexOf(b) !== -1; });
+
+          var allGeneric = wordCount <= 3 && words.every(function (w) { return GENERIC_WORDS[w]; });
+          var isTopic = !!TOPIC_LABELS[normalised] || allGeneric;
+          var thankYou = isThankYou(normalised);
+          var tooLong = wordCount > MAX_WORDS;
+
+          var score = 100;
+          var chips = [];
+          var fix = null;
+
+          if (isTopic) {
+            score -= 65;
+            chips.push({ text: "Topic label, not a claim", kind: "bad" });
+            var key = null;
+            Object.keys(TOPIC_FIXES).forEach(function (k) {
+              if (!key && normalised.indexOf(k) !== -1) key = k;
+            });
+            fix = key ? TOPIC_FIXES[key]
+                      : "Turn the label into a claim: what is true here, and for whom?";
+          }
+
+          if (thankYou && isLast) {
+            score -= 20;
+            chips.push({ text: "Ends on Thank You", kind: "bad" });
+            fix = "Never end on Thank You — end on the next step: the meeting, decision, or date you want.";
+          } else if (thankYou) {
+            chips.push({ text: "Thank You slide", kind: "warn" });
+            if (!fix) fix = "Gratitude asks for nothing. Replace it with the next step you want.";
+          }
+
+          if (tooLong) {
+            score -= wordCount > 20 ? 45 : 30;
+            chips.push({ text: "Too long to repeat (" + wordCount + " words)", kind: "bad" });
+            if (!fix || isTopic === false) {
+              fix = "Cut to " + MAX_WORDS + " words or fewer — keep the claim, drop the explanation.";
+            }
+          } else if (wordCount >= 11 && !isTopic) {
+            score -= 5;
+            chips.push({ text: wordCount + " words — near the limit", kind: "warn" });
+          }
+
+          if (!isTopic) {
+            if (hasNumber) {
+              chips.push({ text: "Has a number", kind: "good" });
+            } else if (hasVerb && wordCount >= 4) {
+              score -= 10;
+              chips.push({ text: "No number", kind: "warn" });
+              if (!fix) fix = "A real claim — a number would make it stick harder. How many, how much, how fast?";
+            } else {
+              score -= 30;
+              chips.push({ text: "No number, no concrete verb", kind: "bad" });
+              if (!fix) fix = "Add a verb and a number: who does what, by how much?";
+            }
+
+            if (hasNumber && !hasVerb && wordCount >= 4) {
+              score -= 15;
+              chips.push({ text: "Number, but no verb", kind: "warn" });
+              if (!fix) fix = "Give the number something to do — who gains, loses, or pays?";
+            }
+
+            if (wordCount <= 3 && !hasNumber) {
+              score -= 15;
+              chips.push({ text: "Too short to carry a claim", kind: "warn" });
+              if (!fix) fix = "Three words can't carry a claim. Who is it about, and what changes for them?";
+            }
+          }
+
+          if (buzz.length) {
+            score -= Math.min(30, buzz.length * 15);
+            chips.push({ text: "Buzzword: \u201C" + buzz[0] + "\u201D", kind: "warn" });
+            if (!fix || score < 60) {
+              fix = "Replace \u201C" + buzz[0] + "\u201D with a result a stranger can picture.";
+            }
+          }
+
+          if (headline === headline.toUpperCase() && /[A-Z]/.test(headline) && wordCount > 2) {
+            score -= 10;
+            chips.push({ text: "All caps — hard to read aloud", kind: "warn" });
+            if (!fix) fix = "Sentence case reads like speech. Caps read like shouting.";
+          }
+
+          score = Math.max(5, Math.min(100, Math.round(score)));
+
+          if (!fix) {
+            fix = hasNumber
+              ? "Keep it. This is a claim someone can repeat in a room you're not in."
+              : "Keep the shape — then sharpen it with a specific number.";
+          }
+          if (score >= 85 && chips.length === 0) {
+            chips.push({ text: "Repeatable claim", kind: "good" });
+          }
+
+          var status = score >= 75 ? "pass" : (score >= 45 ? "tighten" : "flag");
+          var statusLabel = status === "pass" ? "\u2713 Pass" : (status === "tighten" ? "! Tighten" : "\u2715 Flag");
+
+          return {
+            headline: headline,
+            score: score,
+            status: status,
+            statusLabel: statusLabel,
+            chips: chips,
+            fix: fix,
+            isTopic: isTopic,
+            thankYouLast: thankYou && isLast
+          };
+        }
+
+        function verdictFor(score) {
+          if (score >= 85) return {
+            title: "Repeatable.",
+            body: "An investor could retell this deck after one hearing. Your headlines make claims, carry numbers, and end on a next step. Now the story underneath has to deserve them."
+          };
+          if (score >= 70) return {
+            title: "Mostly repeatable.",
+            body: "The spine of the story is there, but a few headlines will blur in the room. Tighten the flagged ones and this deck travels well without you."
+          };
+          if (score >= 50) return {
+            title: "Half-remembered.",
+            body: "Some headlines make claims; too many just name topics. In the partner meeting, the labels are the parts that get forgotten — and they're usually where the money was."
+          };
+          if (score >= 30) return {
+            title: "Hard to repeat.",
+            body: "Too many of these headlines name a topic or bury the point instead of making one. A listener leaves knowing your slide titles, not your story — and titles don't get funded."
+          };
+          return {
+            title: "Forgettable as written.",
+            body: "These are labels, not claims. Nobody can repeat them, so nobody can argue for you in the next room. Rewrite each one as a sentence that is true, specific, and worth repeating."
+          };
+        }
+
+        function escapeHtml(s) {
+          return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function runTest(scroll) {
+          var lines = parseLines();
+          msgEl.classList.remove("show");
+          msgEl.textContent = "";
+
+          if (!lines.length) {
+            msgEl.textContent = "Paste at least one slide headline first — or tap \u201CWeak deck\u201D / \u201CStrong deck\u201D to see how it works.";
+            msgEl.classList.add("show");
+            textarea.focus();
+            return;
+          }
+
+          var trimmed = false;
+          if (lines.length > MAX_LINES) {
+            lines = lines.slice(0, MAX_LINES);
+            trimmed = true;
+          }
+
+          var results = lines.map(function (line, i) { return analyse(line, i, lines.length); });
+          var total = results.reduce(function (sum, r) { return sum + r.score; }, 0);
+          var score = Math.round(total / results.length);
+          var passed = results.filter(function (r) { return r.status === "pass"; }).length;
+          var flagged = results.length - passed;
+          var weakest = results.slice().sort(function (a, b) { return a.score - b.score; })[0];
+          var verdict = verdictFor(score);
+
+          scoreNumEl.textContent = score;
+          var circumference = 402;
+          ringEl.style.stroke = score >= 70 ? "#c9ea6b" : (score >= 45 ? "#ffd479" : "#ff9b8a");
+          requestAnimationFrame(function () {
+            ringEl.style.strokeDashoffset = String(circumference * (1 - score / 100));
+          });
+
+          verdictTitleEl.textContent = verdict.title;
+          verdictBodyEl.innerHTML =
+            "<strong>" + passed + " of " + results.length + "</strong> headline" +
+            (results.length === 1 ? "" : "s") + " passed" +
+            (flagged ? ", <strong>" + flagged + " flagged</strong>" : "") + ". " +
+            escapeHtml(verdict.body) +
+            (trimmed ? " <strong>Only your first 12 headlines were scored.</strong>" : "");
+
+          breakdownEl.innerHTML = results.map(function (r, i) {
+            var chips = r.chips.map(function (c) {
+              return '<span class="chip ' + c.kind + '">' + escapeHtml(c.text) + "</span>";
+            }).join("");
+            return '<li class="row">' +
+              '<span class="idx">' + (i + 1) + "</span>" +
+              "<div>" +
+                '<div class="headline">' + escapeHtml(r.headline) + "</div>" +
+                '<div class="fix">' + escapeHtml(r.fix) + "</div>" +
+                (chips ? '<div class="chips">' + chips + "</div>" : "") +
+              "</div>" +
+              '<div class="status"><span class="pill ' + r.status + '">' + r.statusLabel + "</span>" +
+              '<span class="row-score">' + r.score + " / 100</span></div>" +
+            "</li>";
+          }).join("");
+
+          lastSummary =
+            "Hi Ali \u2014 I ran the Repeat-It Test on my deck: " + score + "/100. " +
+            passed + " of " + results.length + " headlines passed" +
+            (flagged ? ", " + flagged + " flagged" : "") + ". " +
+            "Weakest: \u201C" + weakest.headline + "\u201D (" + weakest.score + "/100). " +
+            "Verdict: " + verdict.title + " " + verdict.body;
+
+          copyFallback.classList.remove("show");
+          copyBtn.classList.remove("copied");
+          copyBtn.textContent = "1. Copy my result";
+          copyNote.textContent = "Copy the summary, then paste it into Ali\u2019s LinkedIn DM.";
+
+          resultsEl.classList.add("show");
+          if (scroll) {
+            resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+
+        function fillExample(lines) {
+          textarea.value = lines.join("\n");
+          updateCount();
+          runTest(true);
+        }
+
+        textarea.addEventListener("input", updateCount);
+        document.getElementById("run").addEventListener("click", function () { runTest(true); });
+        document.getElementById("ex-weak").addEventListener("click", function () { fillExample(WEAK); });
+        document.getElementById("ex-strong").addEventListener("click", function () { fillExample(STRONG); });
+        document.getElementById("clear").addEventListener("click", function () {
+          textarea.value = "";
+          updateCount();
+          resultsEl.classList.remove("show");
+          msgEl.classList.remove("show");
+          textarea.focus();
+        });
+
+        copyBtn.addEventListener("click", function () {
+          if (!lastSummary) return;
+          function done() {
+            copyBtn.classList.add("copied");
+            copyBtn.textContent = "Copied \u2713";
+            copyNote.textContent = "Copied \u2014 now tap step 2 and paste it into the DM.";
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyBtn.classList.remove("copied");
+              copyBtn.textContent = "1. Copy my result";
+              copyNote.textContent = "Copy the summary, then paste it into Ali\u2019s LinkedIn DM.";
+            }, 3200);
+          }
+          function fallback() {
+            copyFallback.value = lastSummary;
+            copyFallback.classList.add("show");
+            copyFallback.focus();
+            copyFallback.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            if (ok) {
+              copyFallback.classList.remove("show");
+              done();
+            } else {
+              copyNote.textContent = "Copy didn't work automatically — the summary is selected below, copy it manually.";
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummary).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+
+        updateCount();
+      })();
+    </script>
+  </body>
+</html>
